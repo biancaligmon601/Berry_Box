@@ -110,7 +110,7 @@ exit;
     <div class="container">
 
         <h2>Complete Your Profile</h2>
-        <p>Please provide your information.</p>
+        <p>Please provide your full information.</p>
 
         <?php if ($error): ?>
             <p class="error">
@@ -127,6 +127,7 @@ exit;
                 value="<?php echo htmlspecialchars($user['full_name'] ?? ''); ?>"
                 required
             >
+
 
             <input
                 type="tel"
