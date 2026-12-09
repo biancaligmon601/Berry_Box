@@ -23,17 +23,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         if ($stmt->fetch()) {
             $error = "Email is already registered.";
         } else {
-            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+           $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-            $stmt = $pdo->prepare(
-                "INSERT INTO users (email, password, role)
-                 VALUES (?, ?, 'customer')"
-            );
+$stmt = $pdo->prepare(
+    "INSERT INTO users (email, password, role)
+     VALUES (?, ?, 'customer')"
+);
 
-            $stmt->execute([$email, $hashed_password]);
+$stmt->execute([$email, $hashed_password]);
 
-            header("Location: login.php?registered=1");
-            exit;
+$_SESSION['user_id'] = $pdo->lastInsertId();
+$_SESSION['user_email'] = $email;
+$_SESSION['user_role'] = 'customer';
+
+header("Location: profile.php");
+exit;
         }
     }
 }
