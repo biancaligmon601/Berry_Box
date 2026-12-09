@@ -1,47 +1,36 @@
 
 <?php
 require_once 'config/database.php';
+require_once 'includes/auth.php';
 
-$message = '';
+$error = "";
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    $email = trim($_POST['email']);
-    $password = $_POST['password'];
-    $confirm = $_POST['confirm_password'];
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $email = trim($_POST["email"]);
+    $password = $_POST["password"];
+    $confirm_password = $_POST["confirm_password"];
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $message = "Invalid email address.";
-
+        $error = "Please enter a valid email address.";
     } elseif (strlen($password) < 8) {
-        $message = "Password must be at least 8 characters.";
-
-    } elseif ($password !== $confirm) {
-        $message = "Passwords do not match.";
-
+        $error = "Password must be at least 8 characters.";
+    } elseif ($password !== $confirm_password) {
+        $error = "Passwords do not match.";
     } else {
+        $stmt = $pdo->prepare("SELECT user_id FROM users WHERE email = ?");
+        $stmt->execute([$email]);
 
-        $check = $pdo->prepare(
-            "SELECT user_id FROM users WHERE email = ?"
-        );
-        $check->execute([$email]);
-
-        if ($check->fetch()) {
-            $message = "Email already registered.";
-
+        if ($stmt->fetch()) {
+            $error = "Email is already registered.";
         } else {
-
-            $hashedPassword = password_hash(
-                $password,
-                PASSWORD_DEFAULT
-            );
+            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
             $stmt = $pdo->prepare(
                 "INSERT INTO users (email, password, role)
                  VALUES (?, ?, 'customer')"
             );
 
-            $stmt->execute([$email, $hashedPassword]);
+            $stmt->execute([$email, $hashed_password]);
 
             header("Location: login.php?registered=1");
             exit;
@@ -55,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up | Berry Box</title>
+    <title>Berry Box - Sign Up</title>
 
     <style>
         * {
@@ -65,61 +54,51 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         body {
             margin: 0;
+            background: white;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: white;
         }
 
         .container {
             width: 90%;
             max-width: 380px;
             padding: 30px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
+        }
+
+        h2, p {
+            text-align: center;
         }
 
         h2 {
-            text-align: center;
+            color: #222;
         }
 
         p {
-            text-align: center;
             color: #666;
-        }
-
-        label {
-            display: block;
-            margin: 15px 0 6px;
         }
 
         input {
             width: 100%;
             padding: 12px;
+            margin: 10px 0;
             border: 1px solid #ccc;
-            border-radius: 4px;
+            border-radius: 5px;
         }
 
         button {
             width: 100%;
             padding: 12px;
-            margin-top: 20px;
             background: #222;
             color: white;
             border: none;
-            border-radius: 4px;
+            border-radius: 5px;
             cursor: pointer;
         }
 
-        .message {
-            color: #b00020;
-            font-size: 14px;
-        }
-
-        .footer {
-            font-size: 14px;
-            margin-top: 20px;
+        .error {
+            color: red;
         }
 
         a {
@@ -129,41 +108,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body>
+    <div class="container">
 
-<div class="container">
+        <h2>Berry Box</h2>
+        <p>Create your account</p>
 
-    <h2>Berry Box</h2>
-    <p>Create your account</p>
+        <?php if ($error): ?>
+            <p class="error">
+                <?php echo htmlspecialchars($error); ?>
+            </p>
+        <?php endif; ?>
 
-    <?php if ($message): ?>
-        <div class="message">
-            <?= htmlspecialchars($message) ?>
-        </div>
-    <?php endif; ?>
+        <form method="POST">
+            <input type="email" name="email"
+                   placeholder="Email address" required>
 
-    <form method="POST">
+            <input type="password" name="password"
+                   placeholder="Password (minimum 8 characters)" required>
 
-        <label>Email</label>
-        <input type="email" name="email" required>
+            <input type="password" name="confirm_password"
+                   placeholder="Confirm password" required>
 
-        <label>Password</label>
-        <input type="password" name="password"
-               minlength="8" required>
+            <button type="submit">Sign Up</button>
+        </form>
 
-        <label>Confirm Password</label>
-        <input type="password" name="confirm_password"
-               minlength="8" required>
+        <p>Already have an account? <a href="login.php">Login</a></p>
+        <p><a href="index.php">Back to Home</a></p>
 
-        <button type="submit">Sign Up</button>
-
-    </form>
-
-    <p class="footer">
-        Already have an account?
-        <a href="login.php">Login</a>
-    </p>
-
-</div>
-
+    </div>
 </body>
 </html>
