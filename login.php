@@ -12,18 +12,45 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
     $stmt->execute([$email]);
     $user = $stmt->fetch();
+    if (!$user) {
+    $error = "Email not found.";
+} elseif (password_verify($password, $user['password'])) {
+
+    $_SESSION['user_id'] = $user['user_id'];
+    $_SESSION['user_email'] = $user['email'];
+    $_SESSION['user_role'] = $user['role'];
+
+    redirectByRole();
+
+} else {
+    $error = "Incorrect password.";
+}
+
+    
 
     if ($user && password_verify($password, $user["password"])) {
+
         $_SESSION["user_id"] = $user["user_id"];
         $_SESSION["user_email"] = $user["email"];
         $_SESSION["user_role"] = $user["role"];
 
+        if (
+            empty($user["full_name"]) ||
+            empty($user["phone"]) ||
+            empty($user["address"])
+        ) {
+            header("Location: profile.php");
+            exit;
+        }
+
         redirectByRole();
+
     } else {
         $error = "Invalid email or password.";
     }
 }
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">

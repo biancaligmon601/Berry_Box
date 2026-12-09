@@ -33,12 +33,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $user_id
         ]);
 
-        if ($_SESSION['user_role'] === 'customer') {
-            header("Location: app/users/index.php");
-        } else {
-            redirectByRole();
-        }
-        exit;
+       header("Location: /berrybox/app/users/index.php");
+exit;
     }
 }
 ?>
