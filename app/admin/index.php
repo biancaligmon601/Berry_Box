@@ -147,7 +147,7 @@ $payments = $stmt->fetchAll();
 
     <hr>
 
-    <a class="logout" href="../../logout.php">Logout</a>
+    <a class="logout" href="../../logout.php">Log out</a>
 
 </body>
 </html>

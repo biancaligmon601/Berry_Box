@@ -110,7 +110,7 @@ exit;
     <div class="container">
 
         <h2>Complete Your Profile</h2>
-        <p>Please provide your full information.</p>
+        <p>Please provide your information.</p>
 
         <?php if ($error): ?>
             <p class="error">
