@@ -124,7 +124,7 @@ $payments = $stmt->fetchAll();
             <th>Customer</th>
             <th>Payment Method</th>
             <th>Amount</th>
-            <th>Payment Status</th>
+            
         </tr>
 
         <?php foreach ($payments as $payment): ?>
@@ -134,7 +134,7 @@ $payments = $stmt->fetchAll();
             <td><?= htmlspecialchars($payment['email']) ?></td>
             <td><?= htmlspecialchars($payment['payment_method']) ?></td>
             <td>₱<?= number_format($payment['amount'], 2) ?></td>
-            <td><?= htmlspecialchars($payment['payment_status']) ?></td>
+           
         </tr>
         <?php endforeach; ?>
 
