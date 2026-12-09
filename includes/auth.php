@@ -11,7 +11,7 @@ function isLoggedIn() {
 
 function requireLogin() {
     if (!isLoggedIn()) {
-        header("Location: /BERRY_BOX/login.php");
+        header("Location: /berrybox/login.php");
         exit;
     }
 }
@@ -20,7 +20,7 @@ function requireRole($role) {
     requireLogin();
 
     if ($_SESSION['user_role'] !== $role) {
-        header("Location: /BERRY_BOX/index.php");
+        header("Location: /berrybox/index.php");
         exit;
     }
 }
@@ -28,26 +28,26 @@ function requireRole($role) {
 function redirectByRole() {
 
     if (!isLoggedIn()) {
-        header("Location: /BERRY_BOX/login.php");
+        header("Location: /berrybox/login.php");
         exit;
     }
 
     switch ($_SESSION['user_role']) {
 
         case 'admin':
-            header("Location: /BERRY_BOX/app/admin/index.php");
+            header("Location: /berrybox/app/admin/index.php");
             break;
 
         case 'manager':
-            header("Location: /BERRY_BOX/app/manager/index.php");
+            header("Location: /berrybox/app/manager/index.php");
             break;
 
         case 'customer':
-            header("Location: /BERRY_BOX/app/users/index.php");
+            header("Location: /berrybox/app/users/index.php");
             break;
 
         default:
-            header("Location: /BERRY_BOX/login.php");
+            header("Location: /berrybox/login.php");
     }
 
     exit;
