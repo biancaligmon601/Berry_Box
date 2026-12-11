@@ -131,7 +131,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <p>Login to your account</p>
 
         <?php if (isset($_GET["registered"])): ?>
-            <p class="success">Account created successfully. Please log in.</p>
+            <p class="success">Account created successfully. Please login.</p>
         <?php endif; ?>
 
         <?php if ($error): ?>
