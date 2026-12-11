@@ -6,6 +6,8 @@ $dbname = "berry_box_db";
 $username = "root";
 $password = "";
 
+
+
 try {
 
     $pdo = new PDO(
