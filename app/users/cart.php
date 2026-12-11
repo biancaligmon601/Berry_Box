@@ -222,6 +222,7 @@ button {
                 </p>
 
                 <label>Quantity:</label>
+                
 
                 <input
                     type="number"
