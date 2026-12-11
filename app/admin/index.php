@@ -84,7 +84,6 @@ $payments = $stmt->fetchAll();
     <!-- CUSTOMER ORDERS -->
 
     <h2>Customer Orders</h2>
-    
 
 
     <table>
