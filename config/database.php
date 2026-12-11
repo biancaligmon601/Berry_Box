@@ -7,7 +7,6 @@ $username = "root";
 $password = "";
 
 
-
 try {
 
     $pdo = new PDO(

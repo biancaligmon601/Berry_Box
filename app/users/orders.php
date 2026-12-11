@@ -25,6 +25,7 @@ $orders = $stmt->fetchAll();
 <h1>My Orders</h1>
 
 <table border="1" cellpadding="10">
+
     <tr>
         <th>Order ID</th>
         <th>Order Date</th>
