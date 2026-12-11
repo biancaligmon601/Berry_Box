@@ -101,7 +101,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         button {
             width: 100%;
             padding: 12px;
-            background: #222;
+            background: #e69292;
             color: white;
             border: none;
             border-radius: 5px;
