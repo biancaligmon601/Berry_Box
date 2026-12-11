@@ -45,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $payment_method = $_POST['payment_method'] ?? '';
 
     $allowed_methods = ['Cash', 'GCash', 'Bank Transfer'];
+    
 
     if (
         !$pickup_date ||
