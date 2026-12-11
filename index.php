@@ -65,7 +65,7 @@
 
         <h1>Berry Box</h1>
 
-        <p>Cake Service System</p>
+        <p>Cake Ordering System</p>
 
         <a href="register.php" class="signup">
             Sign Up
