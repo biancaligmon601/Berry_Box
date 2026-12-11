@@ -22,6 +22,7 @@ CREATE TABLE categories (
     description TEXT
 );
 
+
 CREATE TABLE cakes (
     cake_id INT AUTO_INCREMENT PRIMARY KEY,
     category_id INT NOT NULL,
